@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>Dreads by Daniel</title>
+<meta name="claude:search" content="A dreadlocks specialist's website with a virtual mirror. Visitors add a selfie or use a live camera, choose a dreadlock style, colour, length and thickness, and see it on themselves, then book on WhatsApp. Bright yellow hand-painted barbershop look. Also a hairstyle try-on, hair simulator, salon site.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="See yourself in dreads before you sit down. Free try-on with your own photo, then book Daniel in Durban CBD: crochet, installs, treatments, original and artificial locs, house calls in Durban.">
+<meta property="og:title" content="See yourself in dreads"><meta property="og:description" content="Add a selfie, pick a style, book Daniel. Durban CBD.">
+<meta name="theme-color" content="#ffc629">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="45"><span>Dreads by Daniel</span></a>
+  <nav><a href="#work">Services</a><a href="#find">Find us</a><a class="btn red" href="#book">Book</a></nav>
+</header>
+
+<main id="top">
+<section class="try">
+  <div class="intro">
+    <h1>See yourself in dreads</h1>
+    <p>Add a selfie, pick a style and watch it land on your own head. It's free, and your photo never leaves your phone.</p>
+    <div class="start">
+      <button class="btn ink big" id="own">Use my photo</button>
+      <button class="btn line big" id="live">Live mirror</button>
+    </div>
+  </div>
+
+  <div class="mirror" id="mirror">
+    <div class="glass">
+      <img id="still" src="img/style-loose.jpg" alt="A man shown wearing long loose dreads">
+      <canvas id="view" role="img" aria-label="Preview of the chosen dreadlock style"></canvas>
+      <div class="busy" id="busy" hidden><b id="busyT">Warming up the mirror</b><i><u id="busyB"></u></i></div>
+      <button class="chip" id="before" type="button">Hold to see before</button>
+      <button class="chip snap" id="snap" type="button" hidden>Take the picture</button>
+    </div>
+    <p class="tag"><b id="lookName">Long and loose</b><span id="lookNote">Swipe across the dreads to swing them</span></p>
+  </div>
+
+  <div class="panel">
+    <div class="faces" id="faces" role="group" aria-label="Try it on a sample face"></div>
+    <h2 id="h-style">Style</h2>
+    <div class="styles" id="styles" role="group" aria-labelledby="h-style"></div>
+    <div class="two">
+      <div><h2 id="h-col">Colour</h2><div class="sw" id="cols" role="group" aria-labelledby="h-col"></div></div>
+      <div><h2 id="h-tip">Tips</h2><div class="sw" id="tips" role="group" aria-labelledby="h-tip"></div></div>
+    </div>
+    <div class="two sl">
+      <label>Length<input type="range" id="len" min=".55" max="1.35" step=".05" value="1"></label>
+      <label>Thickness<input type="range" id="thk" min=".75" max="1.5" step=".05" value="1"></label>
+    </div>
+    <div class="row">
+      <label class="tog"><input type="checkbox" id="cuffs"><span>Gold cuffs</span></label>
+      <button class="btn line" id="lucky" type="button">Surprise me</button>
+      <button class="btn line" id="all" type="button">Show me all 10</button>
+    </div>
+    <div class="row act">
+      <button class="btn red big" id="bookLook" type="button">Book this look</button>
+      <button class="btn ink big" id="save" type="button">Save or share</button>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="wall" hidden>
+  <h2>All 10 on you</h2><p>Tap the one that feels like you.</p>
+  <div id="grid"></div>
+</section>
+
+<section class="work" id="work">
+  <h2>What Daniel does</h2>
+  <ul>
+    <li><b>Crochet</b><span>Neat, tight locs worked in by hand with a crochet hook.</span></li>
+    <li><b>Installs</b><span>New dreadlocks put in, at the length and thickness you pick in the mirror.</span></li>
+    <li><b>Treatments</b><span>Care for the dreads you already have.</span></li>
+    <li><b>Original dreadlocks</b><span>For sale at the shop. Ask what lengths are in.</span></li>
+    <li><b>Artificial locs</b><span>For sale at the shop, a good way to change your look or colour.</span></li>
+    <li><b>House calls</b><span>Daniel comes to you, anywhere around Durban.</span></li>
+  </ul>
+</section>
+
+<section class="book" id="book">
+  <div>
+    <h2>Book Daniel</h2>
+    <p>Fill this in and it opens WhatsApp with your message ready. Nothing goes until you press send.</p>
+    <div class="ticket" id="ticket"><img id="tkImg" src="img/style-loose.jpg" alt=""><p><small>Your look</small><b id="tkName">Long and loose</b><span id="tkBits">Natural black</span></p></div>
+  </div>
+  <form id="form">
+    <label>Your name<input id="f-name" autocomplete="given-name" required></label>
+    <label>What do you need?<select id="f-need"><option>New dreads installed</option><option>Crochet or neaten my dreads</option><option>Treatment</option><option>Buy original dreadlocks</option><option>Buy artificial locs</option><option>Not sure yet, please advise me</option></select></label>
+    <fieldset><legend>Where?</legend><label class="tog"><input type="radio" name="where" id="w-shop" value="shop" checked><span>At the shop</span></label><label class="tog"><input type="radio" name="where" id="w-home" value="home"><span>House call</span></label></fieldset>
+    <label id="areaL" hidden>Which area of Durban?<input id="f-area" placeholder="For example, Glenwood"></label>
+    <label>Which day suits you?<input id="f-day" type="date"></label>
+    <a class="btn red big" id="send" href="https://wa.me/27817764045" target="_blank" rel="noopener">Open WhatsApp</a>
+  </form>
+</section>
+
+<section class="find" id="find">
+  <div class="floor" aria-hidden="true"><i></i><i></i><i></i><i class="on"><b>23</b></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div>
+    <h2>Floor 23, room 2302</h2>
+    <p>Commercial Building, Commercial Street, Durban CBD.<br>The street sign may say Dr AB Xuma Street, its new name.</p>
+    <p class="row"><a class="btn ink" href="https://www.google.com/maps/search/?api=1&query=Commercial+Building+Dr+AB+Xuma+Street+Durban" target="_blank" rel="noopener">Open in Maps</a><a class="btn line" href="tel:+27817764045">Call 081 776 4045</a></p>
+  </div>
+</section>
+</main>
+
+<footer><p>Dreads by Daniel, Durban CBD. WhatsApp or call 081 776 4045.</p>
+<p>The mirror shows an idea of the look. Your own hair, length and head shape will change the final result. Sample faces are computer-made, not customers. <button id="priv" type="button">How your photo is kept private</button></p></footer>
+
+<dialog id="ask">
+  <h2>Use your own photo</h2>
+  <p>Face the camera, in good light, with your forehead showing. Tie long hair back if you can.</p>
+  <label class="tog wide"><input type="checkbox" id="adult"><span>I am 18 or older, and this is my own photo or I have the person's permission</span></label>
+  <button class="btn red big" id="go" type="button" disabled>Choose a photo</button>
+  <button class="btn line big" id="no" type="button">Cancel</button>
+  <small>Your photo stays on this phone. We never receive it, store it or see it. The first time, the mirror downloads about 9 MB.</small>
+</dialog>
+<dialog id="info"><h2 id="infoH"></h2><p id="infoP"></p><img id="infoI" alt="Your new look" hidden><div class="row"><button class="btn red" id="infoS" type="button" hidden>Share</button><a class="btn red" id="infoD" hidden download="my-dreads.jpg">Save picture</a><button class="btn line" id="infoX" type="button">Close</button></div></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<video id="cam" playsinline muted hidden></video>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

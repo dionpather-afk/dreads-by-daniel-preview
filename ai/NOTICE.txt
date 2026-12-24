@@ -1,0 +1,4 @@
+MediaPipe Tasks Vision 1.5.0 and its face, hair and person models are by Google, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Changes made here: usage logging to Google was removed from vision.js, model files were renamed to .bin, and input metadata was added to person.bin.
+Sample faces are computer-generated, from the SFHQ dataset by David Beniaguev (MIT licence).
+Fonts: Bowlby One and Figtree, SIL Open Font License 1.1.
